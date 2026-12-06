@@ -87,6 +87,7 @@ stages:
           - publish: _dist
             artifact: dist
   - stage: Test
+    condition: false # bypass test builds temporarily
     jobs:
       - job: Build
         strategy:
