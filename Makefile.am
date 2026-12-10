@@ -3,7 +3,7 @@
 AUTOMAKE_OPTIONS = 1.9
 ACLOCAL_AMFLAGS = -Im4
 
-EXTRA_DIST = README.ja MEMO.ja config/*
+EXTRA_DIST = README.md README.ja MEMO.ja config/*
 
 SUBDIRS = $(subdirs) libgnu lib modules programs doc po
 
