@@ -62,8 +62,5 @@ New releases and snapshots will also be available there.
 
 ## Contact
 
-Send any comments or bug reports to a developers' mailing list,
-[rglclock@lists.hypercore.co.jp](mailto:rglclock@lists.hypercore.co.jp).
-
-You can join the list by sending a message with a word `subscribe` in
-the Subject to [rglclock-request@lists.hypercore.co.jp](mailto:rglclock-request@lists.hypercore.co.jp).
+Use the [GitHub repository](https://github.com/kazssym/rglclock) for
+source code, comments, and bug reports.
