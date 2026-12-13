@@ -70,8 +70,7 @@ stages:
           - bash: |
               '$(Agent.TempDirectory)'/build-wrapper-linux-x86/build-wrapper-linux-x86-64 \
                 --out-dir build-wrapper-output \
-                ninja -C build
-              meson test -C build --print-errorlogs
+                ninja -C build && meson test -C build --print-errorlogs
             displayName: Build
           - task: PublishTestResults@2
             condition: succeededOrFailed()
