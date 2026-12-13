@@ -10,7 +10,7 @@
     "containerEnv": {
         "VCPKG_DEFAULT_BINARY_CACHE": "/home/vscode/.cache/vcpkg/archives"
     },
-    "postCreateCommand": "sudo mkdir -p /home/vscode/.cache/vcpkg/archives && sudo chown -R vscode:vscode /home/vscode/.cache/vcpkg && meson setup build",
+    "postCreateCommand": "sudo mkdir -p /home/vscode/.cache/vcpkg/archives && sudo chown -R vscode:vscode /home/vscode/.cache/vcpkg && if test -f build/build.ninja; then meson setup --reconfigure build; else meson setup build; fi",
     "customizations": {
         "vscode": {
             "extensions": [
