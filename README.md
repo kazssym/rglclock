@@ -33,7 +33,8 @@ export PATH="$PWD/vcpkg_installed/x64-linux/tools/gettext/bin:$PATH"
 ```
 
 Vcpkg's OpenGL port on Linux uses the system libraries, so install the
-OpenGL and GLU development packages provided by your distribution.
+OpenGL and GLU development packages and the libc development headers
+provided by your distribution (for example, libc-dev on Debian/Ubuntu).
 
 ### GTK+ 3
 
