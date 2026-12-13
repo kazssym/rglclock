@@ -49,3 +49,5 @@ remove-potcdate.sed
 *.rej
 *.orig
 *~
+
+vcpkg_installed/

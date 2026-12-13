@@ -1,5 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
   "supports": "linux",
-  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323"
+  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+  "dependencies": [
+    {
+      "name": "gettext",
+      "host": true,
+      "default-features": false,
+      "features": [
+        "tools"
+      ]
+    },
+    "gettext-libintl",
+    "libpng",
+    "libxml2",
+    "opengl"
+  ]
 }
