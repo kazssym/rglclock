@@ -52,8 +52,9 @@ select **Dev Containers: Reopen in Container**. The container includes
 the compiler, Meson, Ninja, GTK 3, OpenGL, libpng, libxml2, and the
 other packages used by the Linux CI workflow.
 
-The first container setup runs `meson setup build`. After that, build
-and test the project with:
+The first container setup runs `meson setup build`. Later container
+setups reconfigure the existing Meson build tree if one is present.
+After that, build and test the project with:
 
 ```sh
 meson compile -C build
