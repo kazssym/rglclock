@@ -44,6 +44,29 @@ in this directory.
 For configuration options specific to this package, run the configure
 script with argument `--help`.
 
+## Development container
+
+To build and test rglclock in a consistent Linux environment, open the
+repository in Visual Studio Code with the Dev Containers extension and
+select **Dev Containers: Reopen in Container**. The container includes
+the compiler, Meson, Ninja, GTK 3, OpenGL, libpng, libxml2, and the
+other packages used by the Linux CI workflow.
+
+The first container setup runs `meson setup build`. Later container
+setups reconfigure the existing Meson build tree if one is present.
+After that, build and test the project with:
+
+```sh
+meson compile -C build
+meson test -C build --print-errorlogs
+```
+
+To build the source distribution:
+
+```sh
+meson dist -C build --formats=gztar --no-tests
+```
+
 ## Japanese messages
 
 The Japanese message catalogue for rglclock is installed under
