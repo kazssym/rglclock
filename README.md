@@ -14,6 +14,9 @@ Building rglclock requires a C++17 compiler, Meson 0.60 or newer,
 Ninja, pkg-config, gettext tools, GTK 3, libpng, libxml2, and Mesa or
 OpenGL libraries.
 
+macOS and Windows builds are still experimental and may require
+additional platform-specific setup.
+
 ### C++ compiler
 
 The compiler must support C++17.
