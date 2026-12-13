@@ -25,22 +25,29 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          submodules: true
 
       - name: Install build dependencies
         run: |
           sudo apt-get update -q
           sudo apt-get install -q --no-install-recommends \
-            gettext \
+            bison \
             libgl-dev \
             libglu1-mesa-dev \
             libgtk-3-dev \
             libltdl-dev \
-            libpng-dev \
-            libxml2-dev \
             meson \
             ninja-build \
             pkg-config \
             texinfo
+
+      - name: Prepare dependencies with Vcpkg
+        run: |
+          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          ./vcpkg/vcpkg install --triplet x64-linux
+          echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/share/pkgconfig" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/tools/gettext/bin" >> "$GITHUB_PATH"
 
       - name: Configure
         run: meson setup build
@@ -81,6 +88,11 @@ jobs:
             cxx: clang++
 
     steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
       - name: Download source distribution
         uses: actions/download-artifact@v7
         with:
@@ -92,16 +104,22 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -q --no-install-recommends \
-            gettext \
+            bison \
             libgl-dev \
             libglu1-mesa-dev \
             libgtk-3-dev \
             libltdl-dev \
-            libpng-dev \
-            libxml2-dev \
             meson \
             ninja-build \
             pkg-config
+
+      - name: Prepare dependencies with Vcpkg on Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          ./vcpkg/vcpkg install --triplet x64-linux
+          echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/share/pkgconfig" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/tools/gettext/bin" >> "$GITHUB_PATH"
 
       - name: Install build dependencies on macOS
         if: runner.os == 'macOS'
