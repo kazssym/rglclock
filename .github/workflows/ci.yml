@@ -92,6 +92,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -q --no-install-recommends \
+            gettext \
             libgl-dev \
             libglu1-mesa-dev \
             libgtk-3-dev \
@@ -104,7 +105,9 @@ jobs:
 
       - name: Install build dependencies on macOS
         if: runner.os == 'macOS'
-        run: brew install -q gtk+3 meson ninja
+        run: |
+          brew install -q gettext gtk+3 meson ninja
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
       - name: Unpack source distribution
         run: |
