@@ -8,7 +8,8 @@
         "source=rglclock-vcpkg-cache,target=/home/vscode/.cache/vcpkg/archives,type=volume"
     ],
     "containerEnv": {
-        "VCPKG_DEFAULT_BINARY_CACHE": "/home/vscode/.cache/vcpkg/archives"
+        "VCPKG_DEFAULT_BINARY_CACHE": "/home/vscode/.cache/vcpkg/archives",
+        "PKG_CONFIG_PATH": "${containerWorkspaceFolder}/vcpkg_installed/x64-linux/lib/pkgconfig:${containerWorkspaceFolder}/vcpkg_installed/x64-linux/share/pkgconfig"
     },
     "postCreateCommand": "sudo mkdir -p /home/vscode/.cache/vcpkg/archives && sudo chown -R vscode:vscode /home/vscode/.cache/vcpkg && if test -f build/build.ninja; then meson setup --reconfigure build; else meson setup build; fi",
     "customizations": {

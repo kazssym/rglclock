@@ -13,4 +13,5 @@ RUN apt-get update \
         ninja-build \
         pkg-config \
         texinfo \
+        bison \
     && rm -rf /var/lib/apt/lists/*
