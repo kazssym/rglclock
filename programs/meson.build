@@ -10,5 +10,5 @@ executable('rglclock', 'rglclock.cpp', 'about.cpp', 'profile.cpp',
     cpp_args: ['-DLOCALEDIR="' + localedir + '"'],
     include_directories: includes,
     link_with: [librglclock],
-    dependencies: [gtk, glu, libxml],
+    dependencies: [gtk, glu, libxml] + nls_dependencies,
     install: true)
