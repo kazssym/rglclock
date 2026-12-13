@@ -23,8 +23,20 @@ The compiler must support C++17.
 
 ### Vcpkg
 
-The Linux dependencies that do not come from the operating system are
-listed in `vcpkg.json`. Install them with:
+On Linux, GTK 3 is provided by the operating system because the vcpkg
+GTK 3 port is not a validated build path on Ubuntu 24.04. Install the
+GTK 3 development package and the other Meson dependencies with your
+distribution package manager. For Debian/Ubuntu:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential meson ninja-build pkg-config gettext \
+  libc-dev libgtk-3-dev libpng-dev libxml2-dev libgl1-mesa-dev \
+  libglu1-mesa-dev
+```
+
+The remaining Linux dependencies listed in `vcpkg.json` can be installed
+with:
 
 ```sh
 vcpkg install --triplet x64-linux
@@ -35,24 +47,6 @@ export PATH="$PWD/vcpkg_installed/x64-linux/tools/gettext/bin:$PATH"
 Vcpkg's OpenGL port on Linux uses the system libraries, so install the
 OpenGL and GLU development packages and the libc development headers
 provided by your distribution (for example, libc-dev on Debian/Ubuntu).
-
-The vcpkg GTK 3 port is not a validated Linux build path on Ubuntu
-24.04. If `vcpkg install --triplet x64-linux` fails while building GTK
-or one of its dependencies, use distro packages for GTK and the other
-Meson dependencies instead; do not run `vcpkg install` for this fallback:
-
-```sh
-sudo apt-get update
-sudo apt-get install -y build-essential meson ninja-build pkg-config gettext \
-  libgtk-3-dev libpng-dev libxml2-dev libgl1-mesa-dev libglu1-mesa-dev
-unset PKG_CONFIG_PATH PKG_CONFIG_LIBDIR
-meson setup build
-meson compile -C build
-meson test -C build
-```
-
-This uses the system `pkg-config` metadata and does not require a vcpkg
-toolchain file.
 
 ### GTK+ 3
 

@@ -12,7 +12,6 @@
       ]
     },
     "gettext-libintl",
-    "gtk3",
     "libpng",
     "libxml2",
     "opengl"
