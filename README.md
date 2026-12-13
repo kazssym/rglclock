@@ -36,6 +36,24 @@ Vcpkg's OpenGL port on Linux uses the system libraries, so install the
 OpenGL and GLU development packages and the libc development headers
 provided by your distribution (for example, libc-dev on Debian/Ubuntu).
 
+The vcpkg GTK 3 port is not a validated Linux build path on Ubuntu
+24.04. If `vcpkg install --triplet x64-linux` fails while building GTK
+or one of its dependencies, use distro packages for GTK and the other
+Meson dependencies instead; do not run `vcpkg install` for this fallback:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential meson ninja-build pkg-config gettext \
+  libgtk-3-dev libpng-dev libxml2-dev libgl1-mesa-dev libglu1-mesa-dev
+unset PKG_CONFIG_PATH PKG_CONFIG_LIBDIR
+meson setup build
+meson compile -C build
+meson test -C build
+```
+
+This uses the system `pkg-config` metadata and does not require a vcpkg
+toolchain file.
+
 ### GTK+ 3
 
 rglclock uses GTK+ 3 for its user interface.
