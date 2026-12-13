@@ -10,39 +10,50 @@ clock rotates.
 
 ## Requirements
 
-Building rglclock requires a recent C++ compiler, GTK 1.2, and Mesa or
+Building rglclock requires a C++17 compiler, Meson 0.60 or newer,
+Ninja, pkg-config, gettext tools, GTK 3, libpng, libxml2, and Mesa or
 OpenGL libraries.
 
 ### C++ compiler
 
-rglclock is written in C++. The compiler must support exception
-handling. GCC 2.95 or 3.0 should work, and actually were used for
-development. GCC 2.8.* may work but is not tested. GCC 2.7.* does not
-work.
+The compiler must support C++17.
 
-### GTK+ 1.2
+### Vcpkg
 
-rglclock uses GTK+ 1.2 for its user interface.
+The Linux dependencies that do not come from the operating system are
+listed in `vcpkg.json`. Install them with:
+
+```sh
+vcpkg install --triplet x64-linux
+export PKG_CONFIG_PATH="$PWD/vcpkg_installed/x64-linux/lib/pkgconfig:$PWD/vcpkg_installed/x64-linux/share/pkgconfig"
+export PATH="$PWD/vcpkg_installed/x64-linux/tools/gettext/bin:$PATH"
+```
+
+Vcpkg's OpenGL port on Linux uses the system libraries, so install the
+OpenGL and GLU development packages provided by your distribution.
+
+### GTK+ 3
+
+rglclock uses GTK+ 3 for its user interface.
 
 ### Mesa or OpenGL
 
-rglclock uses either Mesa or OpenGL for 3D rendering. The configure
-script in this package always prefers OpenGL to Mesa, as OpenGL is
-supposed to be faster.
+rglclock uses Mesa or OpenGL for 3D rendering.
 
-### libxml (optional)
+### libxml
 
-rglclock uses libxml to save runtime options. If it is not available
-at configure time, all options' settings will be transient.
+rglclock uses libxml to save runtime options.
 
 ## Install
 
-This package uses a GNU-style configure script. Common instructions
-for compiling and installing the program are described in the [INSTALL](INSTALL) file
-in this directory.
+Configure and build the project with Meson:
 
-For configuration options specific to this package, run the configure
-script with argument `--help`.
+```sh
+meson setup build
+meson compile -C build
+meson test -C build
+meson install -C build
+```
 
 ## Japanese messages
 
