@@ -1,0 +1,22 @@
+{
+    "name": "rglclock Linux",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "mounts": [
+        "source=rglclock-vcpkg-cache,target=/home/vscode/.cache/vcpkg/archives,type=volume"
+    ],
+    "containerEnv": {
+        "VCPKG_DEFAULT_BINARY_CACHE": "/home/vscode/.cache/vcpkg/archives"
+    },
+    "postCreateCommand": "sudo mkdir -p /home/vscode/.cache/vcpkg/archives && sudo chown -R vscode:vscode /home/vscode/.cache/vcpkg && meson setup build",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "mesonbuild.mesonbuild"
+            ]
+        }
+    }
+}
