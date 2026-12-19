@@ -55,6 +55,7 @@ jobs:
       - name: Prepare dependencies with Vcpkg
         run: |
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
           ./vcpkg/vcpkg install --triplet x64-linux
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/tools/gettext/bin" >> "$GITHUB_PATH"
