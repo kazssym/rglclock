@@ -15,6 +15,9 @@ on:
 permissions:
   contents: read
 
+env:
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.cache/vcpkg/archives
+
 jobs:
   build:
     name: Build source distribution
@@ -38,6 +41,16 @@ jobs:
             ninja-build \
             pkg-config \
             texinfo
+
+      - name: Restore Vcpkg cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            vcpkg/downloads
+            ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: ${{ runner.os }}-vcpkg-x64-linux-${{ hashFiles('vcpkg.json') }}
+          restore-keys: |
+            ${{ runner.os }}-vcpkg-x64-linux-
 
       - name: Prepare dependencies with Vcpkg
         run: |
