@@ -3,6 +3,10 @@
   "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
   "dependencies": [
     {
+      "name": "getopt",
+      "platform": "windows & !mingw"
+    },
+    {
       "name": "gettext",
       "host": true,
       "default-features": false,
