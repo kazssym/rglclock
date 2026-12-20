@@ -1,6 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
-  "supports": "linux",
   "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
   "dependencies": [
     {
@@ -12,8 +11,17 @@
       ]
     },
     "gettext-libintl",
+    {
+      "name": "gtk3",
+      "platform": "windows"
+    },
     "libpng",
     "libxml2",
-    "opengl"
+    "opengl",
+    {
+      "name": "pkgconf",
+      "host": true,
+      "platform": "windows"
+    }
   ]
 }
