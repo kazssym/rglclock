@@ -44,6 +44,16 @@ export PKG_CONFIG_PATH="$PWD/vcpkg_installed/x64-linux/lib/pkgconfig:$PWD/vcpkg_
 export PATH="$PWD/vcpkg_installed/x64-linux/tools/gettext/bin:$PATH"
 ```
 
+On Windows, add the Vcpkg pkgconf tools to `PATH` and set Meson's
+pkg-config executable and search path:
+
+```powershell
+$triplet = "x64-windows"
+$env:PATH = "$PWD\vcpkg_installed\$triplet\tools\pkgconf;$env:PATH"
+$env:PKG_CONFIG = "$PWD\vcpkg_installed\$triplet\tools\pkgconf\pkgconf.exe"
+$env:PKG_CONFIG_PATH = "$PWD\vcpkg_installed\$triplet\lib\pkgconfig"
+```
+
 Vcpkg's OpenGL port on Linux uses the system libraries, so install the
 OpenGL and GLU development packages and the libc development headers
 provided by your distribution (for example, libc-dev on Debian/Ubuntu).
