@@ -24,7 +24,11 @@
 #include "g_ptr.h"
 #include <gtk/gtk.h>
 #include <GL/gl.h>
+#if HAVE_SYS_TIME_H
 #include <sys/time.h>
+#else /* not HAVE_SYS_TIME_H */
+#include <time.h>
+#endif
 #include <array>
 #include <memory>
 
