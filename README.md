@@ -44,6 +44,16 @@ export PKG_CONFIG_PATH="$PWD/vcpkg_installed/x64-linux/lib/pkgconfig:$PWD/vcpkg_
 export PATH="$PWD/vcpkg_installed/x64-linux/tools/gettext/bin:$PATH"
 ```
 
+On Windows, add the Vcpkg pkgconf tools to `PATH` and set Meson's
+pkg-config executable and search path:
+
+```powershell
+$triplet = "x64-windows"
+$env:PATH = "$PWD\vcpkg_installed\$triplet\tools\pkgconf;$env:PATH"
+$env:PKG_CONFIG = "$PWD\vcpkg_installed\$triplet\tools\pkgconf\pkgconf.exe"
+$env:PKG_CONFIG_PATH = "$PWD\vcpkg_installed\$triplet\lib\pkgconfig"
+```
+
 Vcpkg's OpenGL port on Linux uses the system libraries, so install the
 OpenGL and GLU development packages and the libc development headers
 provided by your distribution (for example, libc-dev on Debian/Ubuntu).
@@ -83,16 +93,19 @@ Clone or check out the repository, open its root folder in Visual Studio
 Code, and select **Dev Containers: Reopen in Container** from the Command
 Palette. Alternatively, install the Dev Container CLI and use
 `devcontainer up --workspace-folder .` from the repository root, followed
-by `devcontainer exec --workspace-folder . meson compile -C build`.
+by `meson setup build` to create the initial build directory, followed by
+`devcontainer exec --workspace-folder . meson compile -C build`.
 The container includes the compiler, Meson, Ninja, GTK 3, OpenGL, libpng,
 libxml2, and the other packages used by the Linux CI workflow.
 
-The first container setup runs `meson setup build`. Later container
-setups reconfigure the existing Meson build tree if one is present.
+A fresh container does not create the Meson build directory automatically,
+so run `meson setup build` once before the first compile. If a build
+directory already exists, use `meson setup --reconfigure build`.
 After the container opens, build and test the project from the repository
 root with:
 
 ```sh
+meson setup build
 meson compile -C build
 meson test -C build --print-errorlogs
 ```
