@@ -21,6 +21,11 @@
 #include <config.h>
 #endif
 
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <Windows.h>
+#endif
+
 #define GL_GLEXT_PROTOTYPES 1
 
 #include "simple.h"
