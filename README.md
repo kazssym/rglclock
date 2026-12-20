@@ -102,10 +102,18 @@ The project currently has no explicit test definitions, so
 installed. This is expected; the compile result is the required build
 check.
 
-To reconfigure manually or start a clean build, run:
+To reconfigure an existing build directory manually, run:
 
 ```sh
 meson setup --reconfigure build
+meson compile -C build
+```
+
+To start a clean build, run:
+
+```sh
+rm -rf build
+meson setup build
 meson compile -C build
 ```
 
