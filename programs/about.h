@@ -39,7 +39,7 @@ public:
     void operator =(const about_dialog &) = delete;
 
 
-    int show_modal() const;
+    void show_modal() const;
 };
 
 #endif

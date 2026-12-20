@@ -104,7 +104,10 @@ clock_options_dialog::general_options_page::create_widget()
 {
   I(target != NULL);
   GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-  gtk_container_set_border_width(GTK_CONTAINER(vbox), 10);
+  gtk_widget_set_margin_start(vbox, 10);
+  gtk_widget_set_margin_end(vbox, 10);
+  gtk_widget_set_margin_top(vbox, 10);
+  gtk_widget_set_margin_bottom(vbox, 10);
   {
     GtkWidget *hbox1 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     {

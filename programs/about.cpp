@@ -89,7 +89,10 @@ about_dialog::about_dialog(GtkWindow *parent)
     gtk_dialog_add_button(GTK_DIALOG(&*_widget), _("OK"), GTK_RESPONSE_OK);
 }
 
-int about_dialog::show_modal() const
+void about_dialog::show_modal() const
 {
-    return gtk_dialog_run(GTK_DIALOG(&*_widget));
+    gtk_window_set_modal(GTK_WINDOW(&*_widget), true);
+    g_signal_connect(&*_widget, "response",
+        G_CALLBACK(gtk_widget_hide), nullptr);
+    gtk_widget_show(&*_widget);
 }
