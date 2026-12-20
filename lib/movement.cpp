@@ -63,7 +63,7 @@ movement::movement()
     g_signal_connect(&*_widget, "realize", G_CALLBACK(handle_realize), this);
     g_signal_connect(&*_widget, "render", G_CALLBACK(handle_render), this);
 
-    gtk_widget_set_events(&*_widget,
+    gtk_widget_add_events(&*_widget,
         GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK);
     g_signal_connect(&*_widget, "button_press_event",
         G_CALLBACK(handle_button_press_event), this);
@@ -74,7 +74,6 @@ movement::movement()
     g_menu_append(&*model, _("_About..."), "app.about");
     g_menu_append(&*model, _("E_xit"), "app.exit");
     _menu.reset(gtk_menu_new_from_model(G_MENU_MODEL(&*model)));
-    gtk_menu_attach_to_widget(GTK_MENU(&*_menu), &*_widget, nullptr);
 
     reset_timeout();
 }
@@ -157,7 +156,11 @@ void movement::rotate(GLfloat angle)
 
 void movement::begin_drag(GtkWidget *widget, const GdkEventButton *event)
 {
-    gtk_grab_add(widget);
+    GdkDevice *device = event->device;
+    GdkSeat *seat = gdk_device_get_seat(device);
+    gdk_seat_grab(seat, gtk_widget_get_window(widget),
+        GDK_SEAT_CAPABILITY_POINTER, false, nullptr,
+        reinterpret_cast<const GdkEvent *>(event), nullptr, nullptr);
 
     _x0 = event->x;
     _y0 = event->y;
@@ -165,7 +168,8 @@ void movement::begin_drag(GtkWidget *widget, const GdkEventButton *event)
 
 void movement::end_drag(GtkWidget *widget, const GdkEventButton *event)
 {
-    gtk_grab_remove(widget);
+    GdkSeat *seat = gdk_device_get_seat(event->device);
+    gdk_seat_ungrab(seat);
 
     GtkAllocation allocation {};
     gtk_widget_get_allocation(widget, &allocation);

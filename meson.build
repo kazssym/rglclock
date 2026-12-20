@@ -53,6 +53,13 @@ configure_file(
 add_project_arguments('-DHAVE_CONFIG_H',
     language: ['c', 'cpp'])
 
+if cc.get_argument_syntax() == 'gcc'
+    add_project_arguments(
+        '-DGDK_DISABLE_DEPRECATED',
+        '-DGTK_DISABLE_DEPRECATED',
+        language: ['c', 'cpp'])
+endif
+
 subdir('lib')
 subdir('programs')
 if enable_nls

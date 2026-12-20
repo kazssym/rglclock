@@ -186,8 +186,6 @@ static int opt_version;
 
 static bool parse_options (int argc, char **argv);
 static void display_help (const char *arg0);
-static void parse_gtkrcs (void);
-
 int main (int argc, char **argv)
 {
     try {
@@ -233,8 +231,6 @@ int main (int argc, char **argv)
     /* GTK+ uses UTF-8.  */
     bind_textdomain_codeset(PACKAGE_TARNAME, "UTF-8");
 #endif
-
-    parse_gtkrcs ();
 
     g_ptr<GtkApplication> app {
         gtk_application_new(nullptr, G_APPLICATION_FLAGS_NONE)};
@@ -288,22 +284,6 @@ void display_help (const char *arg0)
     printf (_ ("      --version         output version information and exit\n"));
     putchar ('\n');
     printf (_ ("Report bugs to <%s>."), PACKAGE_BUGREPORT);
-}
-
-void parse_gtkrcs ()
-{
-#ifdef PKGDATADIR
-    gtk_rc_parse (PKGDATADIR "/gtkrc");
-#endif /* PKGDATADIR */
-
-    const char *homedir = getenv ("HOME");
-    if (homedir != NULL)
-    {
-        string gtkrc (homedir);
-        gtkrc.append ("/.rglclock");
-        gtkrc.append ("/gtkrc");
-        gtk_rc_parse (gtkrc.c_str ());
-    }
 }
 
 /*

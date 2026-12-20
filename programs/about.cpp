@@ -33,6 +33,24 @@ using std::snprintf;
 #define _(String) gettext(String)
 #define N_(String) gettext_noop(String)
 
+namespace
+{
+    void handle_destroy(GtkWidget *, gpointer data)
+    {
+        g_object_unref(G_OBJECT(data));
+    }
+
+    void handle_response(GtkDialog *dialog, gint, gpointer)
+    {
+        gtk_widget_destroy(GTK_WIDGET(dialog));
+    }
+
+    gboolean handle_delete_event(GtkWidget *widget, GdkEvent *, gpointer)
+    {
+        gtk_widget_destroy(widget);
+        return true;
+    }
+}
 
 about_dialog::about_dialog(GtkWindow *parent)
 {
@@ -89,7 +107,18 @@ about_dialog::about_dialog(GtkWindow *parent)
     gtk_dialog_add_button(GTK_DIALOG(&*_widget), _("OK"), GTK_RESPONSE_OK);
 }
 
-int about_dialog::show_modal() const
+void about_dialog::show_modal() const
 {
-    return gtk_dialog_run(GTK_DIALOG(&*_widget));
+    auto &&widget = &*_widget;
+
+    gtk_window_set_modal(GTK_WINDOW(&*_widget), true);
+
+    g_object_ref(widget);
+    g_signal_connect(widget, "destroy", G_CALLBACK(handle_destroy), widget);
+    g_signal_connect(widget, "response",
+        G_CALLBACK(handle_response), nullptr);
+    g_signal_connect(widget, "delete-event",
+        G_CALLBACK(handle_delete_event), nullptr);
+
+    gtk_widget_show(widget);
 }
