@@ -93,16 +93,19 @@ Clone or check out the repository, open its root folder in Visual Studio
 Code, and select **Dev Containers: Reopen in Container** from the Command
 Palette. Alternatively, install the Dev Container CLI and use
 `devcontainer up --workspace-folder .` from the repository root, followed
-by `devcontainer exec --workspace-folder . meson compile -C build`.
+by `meson setup build` to create the initial build directory, followed by
+`devcontainer exec --workspace-folder . meson compile -C build`.
 The container includes the compiler, Meson, Ninja, GTK 3, OpenGL, libpng,
 libxml2, and the other packages used by the Linux CI workflow.
 
-The first container setup runs `meson setup build`. Later container
-setups reconfigure the existing Meson build tree if one is present.
+A fresh container does not create the Meson build directory automatically,
+so run `meson setup build` once before the first compile. If a build
+directory already exists, use `meson setup --reconfigure build`.
 After the container opens, build and test the project from the repository
 root with:
 
 ```sh
+meson setup build
 meson compile -C build
 meson test -C build --print-errorlogs
 ```
