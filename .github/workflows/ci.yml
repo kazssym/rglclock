@@ -77,8 +77,6 @@ jobs:
       - name: Build source distribution
         run: |
           meson dist -C "build-$TRIPLET" --formats=gztar --no-tests
-          mkdir -p _dist
-          mv -f "build-$TRIPLET/meson-dist/rglclock-4.0.tar.gz" _dist/
 
       - name: Upload source distribution
         uses: actions/upload-artifact@v7
