@@ -25,6 +25,9 @@ jobs:
     name: Build source distribution
     runs-on: ubuntu-latest
 
+    env:
+      TRIPLET: x64-linux
+
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -51,37 +54,35 @@ jobs:
           path: |
             vcpkg/downloads
             ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
-          key: ${{ runner.os }}-vcpkg-x64-linux-${{ hashFiles('vcpkg.json') }}
+          key: ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-${{ hashFiles('vcpkg.json') }}
           restore-keys: |
-            ${{ runner.os }}-vcpkg-x64-linux-
+            ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-
 
       - name: Prepare dependencies with Vcpkg
         run: |
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
-          mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
-          ./vcpkg/vcpkg install --triplet x64-linux
-          echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/share/pkgconfig" >> "$GITHUB_ENV"
-          echo "$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/tools/gettext/bin" >> "$GITHUB_PATH"
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+          ./vcpkg/vcpkg install --triplet "$TRIPLET"
+          echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/share/pkgconfig" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/vcpkg_installed/$TRIPLET/tools/gettext/bin" >> "$GITHUB_PATH"
 
       - name: Configure
-        run: meson setup build-x64-linux
+        run: meson setup "build-$TRIPLET"
 
       - name: Build and test
         run: |
-          meson compile -C build-x64-linux
-          meson test -C build-x64-linux --print-errorlogs
+          meson compile -C "build-$TRIPLET"
+          meson test -C "build-$TRIPLET" --print-errorlogs
 
       - name: Build source distribution
         run: |
-          meson dist -C build-x64-linux --formats=gztar --no-tests
-          mkdir -p _dist
-          mv -f build-x64-linux/meson-dist/rglclock-4.0.tar.gz _dist/
+          meson dist -C "build-$TRIPLET" --formats=gztar --no-tests
 
       - name: Upload source distribution
         uses: actions/upload-artifact@v7
         with:
           name: source-distribution
-          path: _dist/
+          path: build-${{ env.TRIPLET }}/meson-dist/
           if-no-files-found: error
 
   test:
