@@ -31,6 +31,11 @@ sudo apt-get install --no-install-recommends \
   libpng-dev libxml2-dev meson ninja-build pkg-config texinfo
 ```
 
+The repository's Dev Container configuration can also be used on Windows
+with Docker Desktop or Podman, through Visual Studio Code's Dev Containers
+extension or the Dev Container CLI. Docker must be configured for Linux
+containers, and Podman must be configured as a compatible container runtime.
+
 ## Build and test
 
 Configure and build from the repository root:

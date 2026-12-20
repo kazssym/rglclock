@@ -73,20 +73,52 @@ meson install -C build
 
 ## Development container
 
-To build and test rglclock in a consistent Linux environment, open the
-repository in Visual Studio Code with the Dev Containers extension and
-select **Dev Containers: Reopen in Container**. The container includes
-the compiler, Meson, Ninja, GTK 3, OpenGL, libpng, libxml2, and the
-other packages used by the Linux CI workflow.
+On Windows, Docker Desktop or Podman and Visual Studio Code with the
+**Dev Containers** extension, or the Dev Container CLI, provide a consistent
+Linux build environment.
+Docker Desktop must be configured to use Linux containers, and Podman must
+be usable as a container runtime by the Dev Containers extension.
+
+Clone or check out the repository, open its root folder in Visual Studio
+Code, and select **Dev Containers: Reopen in Container** from the Command
+Palette. Alternatively, install the Dev Container CLI and use
+`devcontainer up --workspace-folder .` from the repository root, followed
+by `devcontainer exec --workspace-folder . meson compile -C build`.
+The container includes the compiler, Meson, Ninja, GTK 3, OpenGL, libpng,
+libxml2, and the other packages used by the Linux CI workflow.
 
 The first container setup runs `meson setup build`. Later container
 setups reconfigure the existing Meson build tree if one is present.
-After that, build and test the project with:
+After the container opens, build and test the project from the repository
+root with:
 
 ```sh
 meson compile -C build
 meson test -C build --print-errorlogs
 ```
+
+The project currently has no explicit test definitions, so
+`meson test -C build --print-errorlogs` may report that no tests are
+installed. This is expected; the compile result is the required build
+check.
+
+To reconfigure an existing build directory manually, run:
+
+```sh
+meson setup --reconfigure build
+meson compile -C build
+```
+
+To start a clean build, run:
+
+```sh
+rm -rf build
+meson setup build
+meson compile -C build
+```
+
+If a container rebuild is needed, use **Dev Containers: Rebuild Container**
+from the Command Palette.
 
 To build the source distribution:
 
