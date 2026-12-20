@@ -136,17 +136,17 @@ jobs:
           path: |
             vcpkg/downloads
             ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
-          key: ${{ runner.os }}-vcpkg-x64-linux-${{ hashFiles('vcpkg.json') }}
+          key: ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-${{ hashFiles('vcpkg.json') }}
           restore-keys: |
-            ${{ runner.os }}-vcpkg-x64-linux-
+            ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-
 
       - name: Prepare dependencies with Vcpkg on Ubuntu
         if: runner.os == 'Linux'
         run: |
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
-          mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
-          ./vcpkg/vcpkg install --triplet x64-linux
-          echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/share/pkgconfig" >> "$GITHUB_ENV"
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+          ./vcpkg/vcpkg install --triplet "${{ matrix.triplet }}"
+          echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/tools/gettext/bin" >> "$GITHUB_PATH"
 
       - name: Install build dependencies on macOS
