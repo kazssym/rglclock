@@ -24,11 +24,7 @@
 #include "g_ptr.h"
 #include <gtk/gtk.h>
 #include <GL/gl.h>
-#if HAVE_SYS_TIME_H
-#include <sys/time.h>
-#else /* not HAVE_SYS_TIME_H */
 #include <time.h>
-#endif
 #include <array>
 #include <memory>
 
@@ -69,6 +65,14 @@ public:
 
     static const int DEFAULT_UPDATE_RATE;
 
+    static double elapsed_seconds(
+        const struct timespec &from,
+        const struct timespec &to) noexcept
+    {
+        return double(to.tv_sec - from.tv_sec)
+            + double(to.tv_nsec - from.tv_nsec) / 1000000000.0;
+    }
+
 private:
 
     int _update_rate = DEFAULT_UPDATE_RATE;
@@ -89,7 +93,7 @@ private:
         {0, 0, 0, 1},
     };
 
-    struct timeval _last_updated {};
+    struct timespec _last_updated {};
 
     decltype(GdkEventButton::x) _x0;
     decltype(GdkEventButton::y) _y0;
