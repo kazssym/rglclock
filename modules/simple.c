@@ -20,6 +20,7 @@
 #if HAVE_CONFIG_H
 #include <config.h>
 #endif
+#define _USE_MATH_DEFINES
 
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -273,9 +274,12 @@ static GLuint compile_shader(GLenum type, GLsizei count,
     if (!status) {
         GLint info_log_length = 0;
         glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &info_log_length);
-        char *info_log = alloca(info_log_length);
-        glGetShaderInfoLog(shader, info_log_length, NULL, info_log);
-        fprintf(stderr, "GLSL shader compile error\n%s", info_log);
+        char *info_log = malloc((size_t)info_log_length);
+        if (info_log != NULL) {
+            glGetShaderInfoLog(shader, info_log_length, NULL, info_log);
+            fprintf(stderr, "GLSL shader compile error\n%s", info_log);
+            free(info_log);
+        }
         goto BAILOUT;
     }
 
@@ -363,9 +367,12 @@ static GLuint link_shader_program(void)
     if (!status) {
         GLint info_log_length = 0;
         glGetProgramiv(program, GL_INFO_LOG_LENGTH, &info_log_length);
-        char *info_log = alloca(info_log_length);
-        glGetProgramInfoLog(program, info_log_length, NULL, info_log);
-        fprintf(stderr, "GLSL program link error\n%s", info_log);
+        char *info_log = malloc((size_t)info_log_length);
+        if (info_log != NULL) {
+            glGetProgramInfoLog(program, info_log_length, NULL, info_log);
+            fprintf(stderr, "GLSL program link error\n%s", info_log);
+            free(info_log);
+        }
         goto BAILOUT;
     }
 
@@ -533,7 +540,7 @@ static void draw_tick_marks(const GLfloat model_matrix[4][4])
     glVertexAttrib1f(MATERIAL_SHININESS, shininess);
 
     for (int i = 0; i != 12; ++i) {
-        GLfloat angle = (GLfloat)M_PI / 6 * (GLfloat)i;
+        GLfloat angle = (GLfloat)(M_PI / 6 * i);
         rotate_z(model_matrix, angle);
 
         GLfloat l = 4;
@@ -621,15 +628,15 @@ static void draw_hand(const GLfloat model_matrix[4][4], GLfloat angle,
 // Draws the short hand.
 static void draw_short_hand(const GLfloat model_matrix[4][4], const struct tm *t)
 {
-    GLfloat angle = (GLfloat)M_PI / 21600
-        * (GLfloat)((t->tm_hour * 60 + t->tm_min) * 60 + t->tm_sec);
+    GLfloat angle = (GLfloat)(M_PI / 21600
+        * ((t->tm_hour * 60 + t->tm_min) * 60 + t->tm_sec));
     draw_hand(model_matrix, angle, 25, 2);
 }
 
 // Draws the long hand.
 static void draw_long_hand(const GLfloat model_matrix[4][4], const struct tm *t)
 {
-    GLfloat angle = (GLfloat)M_PI / 1800 * (GLfloat)(t->tm_min * 60 + t->tm_sec);
+    GLfloat angle = (GLfloat)(M_PI / 1800 * (t->tm_min * 60 + t->tm_sec));
     draw_hand(model_matrix, angle, 40, 4);
 }
 
@@ -659,7 +666,7 @@ static void draw_base(const GLfloat model_matrix[4][4], bool back)
     };
 
     for (int i = 0; i != N + 1; i++) {
-        GLfloat angle = -2 * (GLfloat)M_PI / N * (GLfloat)i * (back ? -1 : 1);
+        GLfloat angle = (GLfloat)(-2 * M_PI / N * i * (back ? -1 : 1));
         vertices[i + 1][0] = 45 * sinf(angle);
         vertices[i + 1][1] = 45 * cosf(angle);
         vertices[i + 1][2] =  0;
