@@ -48,7 +48,7 @@ jobs:
 
       - name: Update Vcpkg baselines
         run: |
-          vcpkg x-update-baselines
+          vcpkg x-update-baseline
 
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
@@ -136,7 +136,7 @@ jobs:
 
       - name: Update Vcpkg baselines
         run: |
-          vcpkg x-update-baselines
+          vcpkg x-update-baseline
 
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
