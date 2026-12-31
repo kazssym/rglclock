@@ -46,6 +46,10 @@ jobs:
             pkg-config \
             texinfo
 
+      - name: Update Vcpkg baselines
+        run: |
+          vcpkg x-update-baselines
+
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
         with:
@@ -129,6 +133,10 @@ jobs:
         run: |
           brew install -q autoconf autoconf-archive automake libtool gettext meson ninja
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+
+      - name: Update Vcpkg baselines
+        run: |
+          vcpkg x-update-baselines
 
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
