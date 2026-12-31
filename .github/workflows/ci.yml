@@ -130,6 +130,12 @@ jobs:
             ninja-build \
             pkg-config
 
+      - name: Install build dependencies on macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew install -q gettext gtk+3 meson ninja
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
         with:
@@ -146,13 +152,7 @@ jobs:
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
           ./vcpkg/vcpkg install --triplet "${{ matrix.triplet }}"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/share/pkgconfig" >> "$GITHUB_ENV"
-          echo "$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/tools/gettext/bin" >> "$GITHUB_PATH"
-
-      - name: Install build dependencies on macOS
-        if: runner.os == 'macOS'
-        run: |
-          brew install -q gettext gtk+3 meson ninja
-          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+          echo "$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/tools/gettext/bin" >> "$GITHUB_PATH"
 
       - name: Unpack source distribution
         run: |
