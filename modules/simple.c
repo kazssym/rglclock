@@ -20,6 +20,8 @@
 #if HAVE_CONFIG_H
 #include <config.h>
 #endif
+#define _POSIX_C_SOURCE 200809L
+#define _USE_MATH_DEFINES
 
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
