@@ -40,11 +40,11 @@ jobs:
       - name: Bootstrap Vcpkg
         run: |
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
-          ./vcpkg/vcpkg x-update-baseline
 
       - name: Install build dependencies
         run: |
           sudo apt-get update -q
+          sudo apt-get upgrade -q
           sudo apt-get install -q --no-install-recommends \
             bison \
             libgl-dev \
