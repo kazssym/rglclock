@@ -19,7 +19,7 @@ permissions:
   packages: write
 
 env:
-  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.cache/vcpkg/archives
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}/.cache/vcpkg/archives
 
 jobs:
   build:
