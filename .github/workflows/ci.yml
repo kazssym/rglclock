@@ -52,7 +52,7 @@ jobs:
             texinfo \
             mono-complete
 
-      - name Update Vcpkg baselines
+      - name: Update Vcpkg baselines
         run: |
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
           ./vcpkg/vcpkg x-update-baseline
