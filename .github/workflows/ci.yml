@@ -47,7 +47,8 @@ jobs:
             meson \
             ninja-build \
             pkg-config \
-            texinfo
+            texinfo \
+            mono-complete
 
       - name: Update Vcpkg baselines
         run: |
