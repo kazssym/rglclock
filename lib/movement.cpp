@@ -133,7 +133,7 @@ void movement::realize(GtkWidget *widget) const
 
 void movement::render()
 {
-    struct timespec now {};
+    auto now = timespec();
     if (timespec_get(&now, TIME_UTC) != TIME_UTC)
     {
         simple_draw_clock(_attitude);
