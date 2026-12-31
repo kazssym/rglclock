@@ -21,7 +21,7 @@ permissions:
 env:
   VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.cache/vcpkg/archives
 
-  VCPKG_BINARY_SOURCES: nuget,https://nuget.pkg.github.com/kazssym/index.json,readwrite
+  VCPKG_BINARY_SOURCES: clear;nuget,https://nuget.pkg.github.com/kazssym/index.json,readwrite
 
 jobs:
   build:
@@ -37,7 +37,7 @@ jobs:
         with:
           submodules: true
 
-      - name: Update Vcpkg baselines
+      - name: Bootstrap Vcpkg
         run: |
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
           ./vcpkg/vcpkg x-update-baseline
@@ -57,18 +57,8 @@ jobs:
             texinfo \
             mono-complete
 
-      - name: Restore Vcpkg cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
-          key: ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-${{ hashFiles('vcpkg.json') }}
-          restore-keys: |
-            ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-
-
       - name: Prepare dependencies with Vcpkg
         run: |
-          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
           mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
           mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) setapikey "${{ secrets.GITHUB_TOKEN }}" -Source "https://nuget.pkg.github.com/kazssym/index.json"
           ./vcpkg/vcpkg install --triplet "$TRIPLET"
