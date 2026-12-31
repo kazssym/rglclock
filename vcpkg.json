@@ -25,7 +25,7 @@
     {
       "name": "pkgconf",
       "host": true,
-      "platform": "windows"
+      "platform": "!linux"
     }
   ]
 }
