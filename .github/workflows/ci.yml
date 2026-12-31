@@ -21,6 +21,8 @@ permissions:
 env:
   VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.cache/vcpkg/archives
 
+  VCPKG_BINARY_SOURCES: clear;nuget,https://nuget.pkg.github.com/kazssym/index.json,readwrite"
+
 jobs:
   build:
     name: Build source distribution
