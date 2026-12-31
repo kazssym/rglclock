@@ -20,6 +20,7 @@
 #if HAVE_CONFIG_H
 #include <config.h>
 #endif
+#define _XOPEN_SOURCE 700
 #define _USE_MATH_DEFINES
 
 #ifdef _WIN32
@@ -34,6 +35,9 @@
 #include <mat4.h>
 #include <png.h>
 #include <GL/gl.h>
+#ifndef __APPLE__
+#include <GL/glext.h>
+#endif
 #include <GL/glu.h>
 #if HAVE_UNISTD_H
 #include <unistd.h>
@@ -454,7 +458,7 @@ static void init_projection_matrix(void)
     static const GLfloat farVal = 250;
 
     // Note this is a column-major matrix.
-    static const GLfloat matrix[4][4] = {
+    const GLfloat matrix[4][4] = {
         {2 * nearVal / (right - left), 0, 0, 0},
         {0, 2 * nearVal / (top - bottom), 0, 0},
         {(right + left) / (right - left), (top + bottom) / (top - bottom),
