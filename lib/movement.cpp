@@ -28,15 +28,15 @@
 
 #include "clock.h"
 
+#include "mat4.h"
 #include "simple.h"
-#include <mat4.h>
 #include <GL/gl.h>
-#include <gettext.h>
 #include <array>
+#include <cassert>
+#include <cmath>
+#include <gettext.h>
 #include <memory>
 #include <stdexcept>
-#include <cmath>
-#include <cassert>
 
 using std::array;
 using std::cos;
@@ -141,20 +141,16 @@ void movement::render()
     }
 
     GLfloat angle = 0;
-    if (_has_last_updated)
+    if (this->_last_updated.has_value())
     {
-        const double elapsed =
-            (static_cast<double>(now.tv_sec) -
-                static_cast<double>(_last_updated.tv_sec)) +
-            (static_cast<double>(now.tv_nsec) -
-                static_cast<double>(_last_updated.tv_nsec)) / 1000000000.0;
-        if (elapsed >= 0)
+        const auto elapsed = static_cast<double>(now.tv_sec - this->_last_updated->tv_sec)
+            + static_cast<double>(now.tv_nsec - this->_last_updated->tv_nsec) / 1'000'000'000.0;
+        if (elapsed > 0)
         {
             angle = _rate * static_cast<GLfloat>(elapsed);
         }
     }
-    _last_updated = now;
-    _has_last_updated = true;
+    this->_last_updated = now;
     rotate(angle);
 
     simple_draw_clock(_attitude);

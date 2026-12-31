@@ -20,13 +20,14 @@
 #ifndef CLOCK_H
 #define CLOCK_H 1
 
-#include "utils.h"
 #include "g_ptr.h"
-#include <gtk/gtk.h>
+#include "utils.h"
 #include <GL/gl.h>
 #include <array>
 #include <ctime>
+#include <gtk/gtk.h>
 #include <memory>
+#include <optional>
 
 #if 0
 class movement;
@@ -85,8 +86,7 @@ private:
         {0, 0, 0, 1},
     };
 
-    struct timespec _last_updated {};
-    bool _has_last_updated = false;
+    std::optional<struct timespec> _last_updated;
 
     decltype(GdkEventButton::x) _x0;
     decltype(GdkEventButton::y) _y0;
