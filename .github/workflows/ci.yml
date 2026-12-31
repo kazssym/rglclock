@@ -66,8 +66,8 @@ jobs:
       - name: Prepare dependencies with Vcpkg
         run: |
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          dotnet nuget add source --username kazssym --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/kazssym/index.json"
-          dotnet nuget setapikey "${{ secrets.GITHUB_TOKEN }}" --source "https://nuget.pkg.github.com/kazssym/index.json"
+          .$(vcpkg fetch nuget) add source --username kazssym --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/kazssym/index.json"
+          .$(vcpkg fetch nugget) setapikey ${{ secrets.GITHUB_TOKEN }} --source "https://nuget.pkg.github.com/kazssym/index.json"
           vcpkg install --triplet "$TRIPLET"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/$TRIPLET/tools/gettext/bin" >> "$GITHUB_PATH"
