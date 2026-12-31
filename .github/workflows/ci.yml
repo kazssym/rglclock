@@ -141,15 +141,6 @@ jobs:
             mono
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
-      - name: Restore Vcpkg cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
-          key: ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-${{ hashFiles('vcpkg.json') }}
-          restore-keys: |
-            ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-
-
       - name: Prepare dependencies with Vcpkg
         run: |
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
