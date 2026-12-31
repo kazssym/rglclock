@@ -55,7 +55,7 @@ jobs:
             pkg-config \
             texinfo \
             mono-complete
-          sudo update-ca-certificates
+          sudo update-ca-certificates /etc/ssl/certs/ca-certificates.crt
 
       - name: Prepare dependencies with Vcpkg
         run: |
