@@ -86,7 +86,7 @@ private:
         {0, 0, 0, 1},
     };
 
-    std::optional<timespec> _last_updated;
+    std::optional<std::timespec> _last_updated;
 
     decltype(GdkEventButton::x) _x0;
     decltype(GdkEventButton::y) _y0;

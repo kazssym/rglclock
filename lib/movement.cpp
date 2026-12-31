@@ -44,6 +44,7 @@ using std::invalid_argument;
 using std::make_unique;
 using std::sin;
 using std::sqrt;
+using std::timespec;
 
 #define _(String) gettext(String)
 #define N_(String) gettext_noop(String)
