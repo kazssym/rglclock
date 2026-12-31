@@ -133,7 +133,7 @@ jobs:
       - name: Install build dependencies on macOS
         if: runner.os == 'macOS'
         run: |
-          brew install -q gettext meson ninja
+          brew install -q autoconf autoconf-archive automake libtoolize gettext meson ninja
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
       - name: Restore Vcpkg cache
