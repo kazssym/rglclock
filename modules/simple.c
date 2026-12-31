@@ -34,6 +34,7 @@
 #include <mat4.h>
 #include <png.h>
 #include <GL/gl.h>
+#include <GL/glext.h>
 #include <GL/glu.h>
 #if HAVE_UNISTD_H
 #include <unistd.h>
