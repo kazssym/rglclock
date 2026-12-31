@@ -60,9 +60,8 @@ jobs:
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          ./vcpkg/vcpkg install --triplet "$TRIPLET"
+          vcpkg install --triplet "$TRIPLET"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/$TRIPLET/tools/gettext/bin" >> "$GITHUB_PATH"
 
