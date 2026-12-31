@@ -31,8 +31,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
-        with:
-          submodules: true
 
       - name: Install build dependencies
         run: |
@@ -48,11 +46,14 @@ jobs:
             pkg-config \
             texinfo
 
+      - name: Update Vcpkg baselines
+        run: |
+          vcpkg x-update-baseline
+
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
         with:
           path: |
-            vcpkg/downloads
             ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-${{ hashFiles('vcpkg.json') }}
           restore-keys: |
@@ -60,9 +61,8 @@ jobs:
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          ./vcpkg/vcpkg install --triplet "$TRIPLET"
+          vcpkg install --triplet "$TRIPLET"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/$TRIPLET/tools/gettext/bin" >> "$GITHUB_PATH"
 
@@ -76,7 +76,7 @@ jobs:
 
       - name: Build source distribution
         run: |
-          meson dist -C "build-$TRIPLET" --formats=gztar --no-tests
+          meson dist -C "build-$TRIPLET" --formats=gztar --no-tests --allow-dirty
 
       - name: Upload source distribution
         uses: actions/upload-artifact@v7
@@ -107,8 +107,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
-        with:
-          submodules: true
 
       - name: Download source distribution
         uses: actions/download-artifact@v7
@@ -136,11 +134,14 @@ jobs:
           brew install -q autoconf autoconf-archive automake libtool gettext meson ninja
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
+      - name: Update Vcpkg baselines
+        run: |
+          vcpkg x-update-baseline
+
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
         with:
           path: |
-            vcpkg/downloads
             ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-${{ hashFiles('vcpkg.json') }}
           restore-keys: |
@@ -148,9 +149,8 @@ jobs:
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          ./vcpkg/vcpkg install --triplet "${{ matrix.triplet }}"
+          vcpkg install --triplet "${{ matrix.triplet }}"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/tools/gettext/bin" >> "$GITHUB_PATH"
 
