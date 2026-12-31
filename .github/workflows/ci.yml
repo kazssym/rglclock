@@ -54,8 +54,7 @@ jobs:
             ninja-build \
             pkg-config \
             texinfo \
-            mono-complete \
-            ca-certificates-mono
+            mono-complete
 
       - name: Prepare dependencies with Vcpkg
         run: |
