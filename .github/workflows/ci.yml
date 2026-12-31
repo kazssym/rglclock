@@ -16,14 +16,15 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 env:
-  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.cache/vcpkg/archives
+  VCPKG_BINARY_SOURCES: clear;nuget,https://nuget.pkg.github.com/kazssym/index.json,readwrite
 
 jobs:
   build:
     name: Build source distribution
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       TRIPLET: x64-linux
@@ -31,6 +32,12 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Bootstrap Vcpkg
+        run: |
+          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
 
       - name: Install build dependencies
         run: |
@@ -44,25 +51,14 @@ jobs:
             meson \
             ninja-build \
             pkg-config \
-            texinfo
-
-      - name: Update Vcpkg baselines
-        run: |
-          vcpkg x-update-baseline
-
-      - name: Restore Vcpkg cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
-          key: ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-${{ hashFiles('vcpkg.json') }}
-          restore-keys: |
-            ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-
+            texinfo \
+            mono-complete
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          vcpkg install --triplet "$TRIPLET"
+          mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
+          mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) setapikey "${{ secrets.GITHUB_TOKEN }}" -Source "https://nuget.pkg.github.com/kazssym/index.json"
+          ./vcpkg/vcpkg install --triplet "$TRIPLET"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${TRIPLET}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/$TRIPLET/tools/gettext/bin" >> "$GITHUB_PATH"
 
@@ -94,19 +90,33 @@ jobs:
       matrix:
         include:
           - name: Ubuntu
-            os: ubuntu-latest
+            os: ubuntu-24.04
             cc: gcc
             cxx: g++
+            mono: mono
             triplet: x64-linux
           - name: macOS
             os: macos-latest
             cc: clang
             cxx: clang++
+            mono: mono
             triplet: arm64-osx
+          - name: Windows
+            os: windows-latest
+            cc: cl
+            cxx: cl
+            mono: ""
+            triplet: x64-windows
 
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Bootstrap Vcpkg
+        run: |
+          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
 
       - name: Download source distribution
         uses: actions/download-artifact@v7
@@ -126,31 +136,21 @@ jobs:
             libltdl-dev \
             meson \
             ninja-build \
-            pkg-config
+            pkg-config \
+            mono-complete
 
       - name: Install build dependencies on macOS
         if: runner.os == 'macOS'
         run: |
-          brew install -q autoconf autoconf-archive automake libtool gettext meson ninja
+          brew install -q autoconf autoconf-archive automake libtool gettext meson ninja \
+            mono
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
-
-      - name: Update Vcpkg baselines
-        run: |
-          vcpkg x-update-baseline
-
-      - name: Restore Vcpkg cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
-          key: ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-${{ hashFiles('vcpkg.json') }}
-          restore-keys: |
-            ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          vcpkg install --triplet "${{ matrix.triplet }}"
+          ${{ matrix.mono }} $(./vcpkg/vcpkg fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
+          ${{ matrix.mono }} $(./vcpkg/vcpkg fetch nuget | tail -n 1) setapikey "${{ secrets.GITHUB_TOKEN }}" -Source "https://nuget.pkg.github.com/kazssym/index.json"
+          ./vcpkg/vcpkg install --triplet "${{ matrix.triplet }}"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/tools/gettext/bin" >> "$GITHUB_PATH"
 
@@ -163,9 +163,6 @@ jobs:
 
       - name: Configure
         working-directory: source
-        env:
-          CC: ${{ matrix.cc }}
-          CXX: ${{ matrix.cxx }}
         run: meson setup build --prefix="${{ runner.temp }}/rglclock"
 
       - name: Build and test
