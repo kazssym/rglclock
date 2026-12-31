@@ -130,8 +130,7 @@ jobs:
             ninja-build \
             pkg-config
 
-      - name: Restore Vcpkg cache on Ubuntu
-        if: runner.os == 'Linux'
+      - name: Restore Vcpkg cache
         uses: actions/cache@v6
         with:
           path: |
@@ -141,8 +140,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-
 
-      - name: Prepare dependencies with Vcpkg on Ubuntu
-        if: runner.os == 'Linux'
+      - name: Prepare dependencies with Vcpkg
         run: |
           ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
