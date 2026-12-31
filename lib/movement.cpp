@@ -28,15 +28,15 @@
 
 #include "clock.h"
 
+#include "mat4.h"
 #include "simple.h"
-#include <mat4.h>
 #include <GL/gl.h>
-#include <gettext.h>
 #include <array>
+#include <cassert>
+#include <cmath>
+#include <gettext.h>
 #include <memory>
 #include <stdexcept>
-#include <cmath>
-#include <cassert>
 
 using std::array;
 using std::cos;
@@ -44,6 +44,7 @@ using std::invalid_argument;
 using std::make_unique;
 using std::sin;
 using std::sqrt;
+using std::timespec;
 
 #define _(String) gettext(String)
 #define N_(String) gettext_noop(String)
@@ -133,17 +134,24 @@ void movement::realize(GtkWidget *widget) const
 
 void movement::render()
 {
-    struct timeval now {};
-    gettimeofday(&now, nullptr);
+    auto now = timespec();
+    if (timespec_get(&now, TIME_UTC) != TIME_UTC)
+    {
+        simple_draw_clock(_attitude);
+        return;
+    }
 
     GLfloat angle = 0;
-    if (_last_updated.tv_sec != 0)
+    if (this->_last_updated.has_value())
     {
-        auto sec = now.tv_sec - _last_updated.tv_sec;
-        auto usec = sec * 1000000 + now.tv_usec - _last_updated.tv_usec;
-        angle = _rate * (float(usec) / 1000000);
+        const auto elapsed = static_cast<double>(now.tv_sec - this->_last_updated->tv_sec)
+            + static_cast<double>(now.tv_nsec - this->_last_updated->tv_nsec) / 1'000'000'000.0;
+        if (elapsed > 0)
+        {
+            angle = _rate * static_cast<GLfloat>(elapsed);
+        }
     }
-    _last_updated = now;
+    this->_last_updated = now;
     rotate(angle);
 
     simple_draw_clock(_attitude);
