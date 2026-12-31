@@ -52,7 +52,6 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            vcpkg/downloads
             ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: ${{ runner.os }}-vcpkg-${{ env.TRIPLET }}-${{ hashFiles('vcpkg.json') }}
           restore-keys: |
@@ -139,7 +138,6 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            vcpkg/downloads
             ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: ${{ runner.os }}-vcpkg-${{ matrix.triplet }}-${{ hashFiles('vcpkg.json') }}
           restore-keys: |
