@@ -64,7 +64,7 @@ jobs:
       - name: Prepare dependencies with Vcpkg
         run: |
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          ./vcpkg/bootstrap-vcpkg.sh --disable-metrics
+          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
           ./vcpkg/vcpkg x-update-baseline
           echo mono $(./vcpkg/vcpkg fetch nuget) add source --username kazssym --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/kazssym/index.json"
           echo mono $(./vcpkg/vcpkg fetch nuget) setapikey ${{ secrets.GITHUB_TOKEN }} --source "https://nuget.pkg.github.com/kazssym/index.json"
