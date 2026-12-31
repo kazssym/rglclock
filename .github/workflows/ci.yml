@@ -133,7 +133,8 @@ jobs:
       - name: Install build dependencies on macOS
         if: runner.os == 'macOS'
         run: |
-          brew install -q autoconf autoconf-archive automake libtool gettext meson ninja
+          brew install -q autoconf autoconf-archive automake libtool gettext meson ninja \
+            mono
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
       - name: Update Vcpkg baselines
