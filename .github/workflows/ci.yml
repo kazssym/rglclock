@@ -109,6 +109,10 @@ jobs:
         with:
           submodules: true
 
+      - name: Bootstrap Vcpkg
+        run: |
+          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
+
       - name: Download source distribution
         uses: actions/download-artifact@v7
         with:
@@ -136,10 +140,6 @@ jobs:
           brew install -q autoconf autoconf-archive automake libtool gettext meson ninja \
             mono
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
-
-      - name: Update Vcpkg baselines
-        run: |
-          vcpkg x-update-baseline
 
       - name: Restore Vcpkg cache
         uses: actions/cache@v6
