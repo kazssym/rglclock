@@ -54,8 +54,8 @@ jobs:
             ninja-build \
             pkg-config \
             texinfo \
-            mono-complete
-          sudo cert-sync /etc/ssl/certs/ca-certificates.crt
+            mono-complete \
+            ca-certificates-mono
 
       - name: Prepare dependencies with Vcpkg
         run: |
