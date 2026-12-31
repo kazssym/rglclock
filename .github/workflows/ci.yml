@@ -151,7 +151,7 @@ jobs:
       - name: Install build dependencies on macOS
         if: runner.os == 'macOS'
         run: |
-          brew install -q gettext gtk+3 meson ninja
+          brew install -q gettext meson ninja
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
       - name: Unpack source distribution
