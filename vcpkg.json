@@ -17,7 +17,7 @@
     "gettext-libintl",
     {
       "name": "gtk3",
-      "platform": "windows"
+      "platform": "!linux"
     },
     "libpng",
     "libxml2",
@@ -25,7 +25,7 @@
     {
       "name": "pkgconf",
       "host": true,
-      "platform": "windows"
+      "platform": "!linux"
     }
   ]
 }
