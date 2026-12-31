@@ -31,8 +31,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
-        with:
-          submodules: true
 
       - name: Install build dependencies
         run: |
@@ -105,8 +103,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
-        with:
-          submodules: true
 
       - name: Download source distribution
         uses: actions/download-artifact@v7
