@@ -76,7 +76,7 @@ jobs:
 
       - name: Build source distribution
         run: |
-          meson dist -C "build-$TRIPLET" --formats=gztar --no-tests
+          meson dist -C "build-$TRIPLET" --formats=gztar --no-tests --allow-dirty
 
       - name: Upload source distribution
         uses: actions/upload-artifact@v7
