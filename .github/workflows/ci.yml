@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 env:
   VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.cache/vcpkg/archives
