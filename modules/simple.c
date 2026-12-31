@@ -35,7 +35,9 @@
 #include <mat4.h>
 #include <png.h>
 #include <GL/gl.h>
+#ifndef __APPLE__
 #include <GL/glext.h>
+#endif
 #include <GL/glu.h>
 #if HAVE_UNISTD_H
 #include <unistd.h>
