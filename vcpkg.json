@@ -17,7 +17,7 @@
     "gettext-libintl",
     {
       "name": "gtk3",
-      "platform": "windows"
+      "platform": "!linux"
     },
     "libpng",
     "libxml2",
