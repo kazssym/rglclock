@@ -448,7 +448,7 @@ static void init_projection_matrix(void)
     static const GLfloat farVal = 250;
 
     // Note this is a column-major matrix.
-    static const GLfloat matrix[4][4] = {
+    const GLfloat matrix[4][4] = {
         {2 * nearVal / (right - left), 0, 0, 0},
         {0, 2 * nearVal / (top - bottom), 0, 0},
         {(right + left) / (right - left), (top + bottom) / (top - bottom),
