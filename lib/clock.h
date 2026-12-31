@@ -24,8 +24,8 @@
 #include "g_ptr.h"
 #include <gtk/gtk.h>
 #include <GL/gl.h>
-#include <sys/time.h>
 #include <array>
+#include <ctime>
 #include <memory>
 
 #if 0
@@ -85,7 +85,8 @@ private:
         {0, 0, 0, 1},
     };
 
-    struct timeval _last_updated {};
+    struct timespec _last_updated {};
+    bool _has_last_updated = false;
 
     decltype(GdkEventButton::x) _x0;
     decltype(GdkEventButton::y) _y0;

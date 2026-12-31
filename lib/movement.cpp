@@ -133,17 +133,28 @@ void movement::realize(GtkWidget *widget) const
 
 void movement::render()
 {
-    struct timeval now {};
-    gettimeofday(&now, nullptr);
+    struct timespec now {};
+    if (timespec_get(&now, TIME_UTC) != TIME_UTC)
+    {
+        simple_draw_clock(_attitude);
+        return;
+    }
 
     GLfloat angle = 0;
-    if (_last_updated.tv_sec != 0)
+    if (_has_last_updated)
     {
-        auto sec = now.tv_sec - _last_updated.tv_sec;
-        auto usec = sec * 1000000 + now.tv_usec - _last_updated.tv_usec;
-        angle = _rate * (float(usec) / 1000000);
+        const double elapsed =
+            (static_cast<double>(now.tv_sec) -
+                static_cast<double>(_last_updated.tv_sec)) +
+            (static_cast<double>(now.tv_nsec) -
+                static_cast<double>(_last_updated.tv_nsec)) / 1000000000.0;
+        if (elapsed >= 0)
+        {
+            angle = _rate * static_cast<GLfloat>(elapsed);
+        }
     }
     _last_updated = now;
+    _has_last_updated = true;
     rotate(angle);
 
     simple_draw_clock(_attitude);
