@@ -19,8 +19,6 @@ permissions:
   packages: write
 
 env:
-  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.cache/vcpkg/archives
-
   VCPKG_BINARY_SOURCES: clear;nuget,https://nuget.pkg.github.com/kazssym/index.json,readwrite
 
 jobs:
@@ -58,7 +56,6 @@ jobs:
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
           mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
           mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) setapikey "${{ secrets.GITHUB_TOKEN }}" -Source "https://nuget.pkg.github.com/kazssym/index.json"
           ./vcpkg/vcpkg install --triplet "$TRIPLET"
@@ -143,7 +140,6 @@ jobs:
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
           mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
           mono $(./vcpkg/vcpkg fetch nuget | tail -n 1) setapikey "${{ secrets.GITHUB_TOKEN }}" -Source "https://nuget.pkg.github.com/kazssym/index.json"
           ./vcpkg/vcpkg install --triplet "${{ matrix.triplet }}"
