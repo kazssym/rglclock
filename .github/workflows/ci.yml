@@ -94,18 +94,21 @@ jobs:
             cc: gcc
             cxx: g++
             mono: mono
+            vcpkg: ./vcpkg/vcpkg
             triplet: x64-linux
           - name: macOS
             os: macos-latest
             cc: clang
             cxx: clang++
             mono: mono
+            vcpkg: ./vcpkg/vcpkg
             triplet: arm64-osx
           - name: Windows
             os: windows-latest
             cc: cl
             cxx: cl
             mono: "&"
+            vcpkg: ./vcpkg/vcpkg.exe
             triplet: x64-windows
 
     steps:
@@ -148,8 +151,8 @@ jobs:
 
       - name: Prepare dependencies with Vcpkg
         run: |
-          ${{ matrix.mono }} $(./vcpkg/vcpkg fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
-          ${{ matrix.mono }} $(./vcpkg/vcpkg fetch nuget | tail -n 1) setapikey "${{ secrets.GITHUB_TOKEN }}" -Source "https://nuget.pkg.github.com/kazssym/index.json"
+          ${{ matrix.mono }} $(${{ matrix.vcpkg }} fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
+          ${{ matrix.mono }} $(${{ matrix.vcpkg }} fetch nuget | tail -n 1) setapikey "${{ secrets.GITHUB_TOKEN }}" -Source "https://nuget.pkg.github.com/kazssym/index.json"
           ./vcpkg/vcpkg install --triplet "${{ matrix.triplet }}"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/tools/gettext/bin" >> "$GITHUB_PATH"
