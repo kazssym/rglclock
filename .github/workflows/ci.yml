@@ -143,6 +143,11 @@ jobs:
             mono
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
 
+      - name: Install build dependencies on Windows
+        if: runner.os == 'Windows'
+        run: |
+          choco install -y meson
+
       - name: Prepare dependencies with Vcpkg
         run: |
           ${{ matrix.mono }} $(./vcpkg/vcpkg fetch nuget | tail -n 1) source add -UserName kazssym -Password "${{ secrets.GITHUB_TOKEN }}" -StorePasswordInClearText -Name GitHub -Source "https://nuget.pkg.github.com/kazssym/index.json"
