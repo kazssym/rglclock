@@ -43,14 +43,11 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -q --no-install-recommends \
-            bison \
             libgl-dev \
             libglu1-mesa-dev \
             libgtk-3-dev \
             libltdl-dev \
             meson \
-            ninja-build \
-            pkg-config \
             texinfo \
             mono-complete
 
@@ -132,14 +129,11 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -q --no-install-recommends \
-            bison \
             libgl-dev \
             libglu1-mesa-dev \
             libgtk-3-dev \
             libltdl-dev \
             meson \
-            ninja-build \
-            pkg-config \
             mono-complete
 
       - name: Install build dependencies on macOS
