@@ -8,27 +8,11 @@ project('rglclock', 'c', 'cpp',
 
 cc = meson.get_compiler('c')
 
-gtk = dependency('gtk+-3.0')
+gtk3_dep = dependency('gtk+-3.0', required: true)
+gl_dep = dependency('opengl', required: true)
+glu_dep = dependency('glu', required: true)
 libxml = dependency('libxml-2.0')
 libpng = dependency('libpng')
-
-host_system = host_machine.system()
-if host_system == 'darwin'
-    opengl = dependency('appleframeworks', modules: ['OpenGL'])
-    glu = declare_dependency(
-        dependencies: [opengl],
-        include_directories: include_directories('config/apple/include'))
-elif host_system == 'windows'
-    gl = cc.find_library('opengl32')
-    glulib = cc.find_library('glu32')
-    glu = declare_dependency(dependencies: [gl, glulib])
-else
-    gl = dependency('gl')
-    glu = declare_dependency(dependencies: [
-        gl,
-        dependency('glu')
-    ])
-endif
 
 intl = dependency('intl', required: get_option('nls'))
 enable_nls = intl.found()
@@ -45,8 +29,9 @@ config.set10('ENABLE_NLS', enable_nls)
 
 config.set10('HAVE_UNISTD_H', cc.check_header('unistd.h'))
 config.set10('HAVE_SYS_TIME_H', cc.check_header('sys/time.h'))
-config.set10('HAVE_GL_GLEXT_H',
-    cc.check_header('GL/glext.h', prefix: '#include <GL/gl.h>'))
+config.set10('HAVE_GL_GLEXT_H', cc.check_header('GL/glext.h', 
+    prefix: ['#ifdef _WIN32', '#include <Windows.h>', '#endif', '#include <GL/gl.h>'], 
+    dependencies: [gl_dep]))
 
 configure_file(
     configuration: config,
