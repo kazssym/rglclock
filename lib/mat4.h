@@ -19,7 +19,11 @@
 #ifndef MAT4_H
 #define MAT4_H 1
 
+#if HAVE_GL_GL_H
 #include <GL/gl.h>
+#elif HAVE_OPENGL_GL_H
+#include <OpenGL/gl.h>
+#endif
 
 #if __cplusplus
 #define BEGIN_C_DECLS extern "C" {

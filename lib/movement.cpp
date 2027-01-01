@@ -30,13 +30,17 @@
 
 #include "mat4.h"
 #include "simple.h"
-#include <GL/gl.h>
 #include <array>
 #include <cassert>
 #include <cmath>
 #include <gettext.h>
 #include <memory>
 #include <stdexcept>
+#if HAVE_GL_GL_H
+#include <GL/gl.h>
+#elif HAVE_OPENGL_GL_H
+#include <OpenGL/gl.h>
+#endif
 
 using std::array;
 using std::cos;
