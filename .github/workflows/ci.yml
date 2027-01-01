@@ -161,9 +161,9 @@ jobs:
       - name: Unpack source distribution
         run: |
           mkdir source
-          tar -xzf dist/rglclock-4.0.tar.gz \
-            --strip-components=1 \
-            --directory=source
+          tar -xz -f dist/rglclock-4.0.tar.gz -C source \
+            --strip-components=1
+        shell: bash
 
       - name: Configure
         working-directory: source
