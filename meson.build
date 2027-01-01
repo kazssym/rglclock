@@ -32,6 +32,9 @@ config.set10('HAVE_SYS_TIME_H', cc.check_header('sys/time.h'))
 config.set10('HAVE_GL_GLEXT_H', cc.check_header('GL/glext.h', 
     prefix: '#ifdef _WIN32\n#include <Windows.h>\n#endif\n#include <GL/gl.h>',
     dependencies: [gl_dep]))
+config.set10('HAVE_GL_GLU_H', cc.check_header('GL/glu.h',
+    prefix: '#ifdef _WIN32\n#include <Windows.h>\n#endif\n#include <GL/gl.h>',
+    dependencies: [gl_dep, glu_dep]))
 
 configure_file(
     configuration: config,
