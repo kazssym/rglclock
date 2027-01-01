@@ -24,6 +24,12 @@
 #ifndef _RGLCLOCKMOD_H
 #define _RGLCLOCKMOD_H 1
 
+#if HAVE_GL_GL_H
+#include <GL/gl.h>
+#elif HAVE_OPENGL_GL_H
+#include <OpenGL/gl.h>
+#endif
+
 #ifdef __cplusplus
 # define __BEGIN_DECLS extern "C" {
 # define __END_DECLS }
@@ -32,7 +38,6 @@
 # define __END_DECLS
 #endif
 
-#include <GL/gl.h>
 #include <sys/types.h>
 
 #define RGLCLOCK_INTERFACE_NAME "rglclock"

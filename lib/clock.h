@@ -22,12 +22,16 @@
 
 #include "g_ptr.h"
 #include "utils.h"
-#include <GL/gl.h>
 #include <array>
 #include <ctime>
 #include <gtk/gtk.h>
 #include <memory>
 #include <optional>
+#if HAVE_GL_GL_H
+#include <GL/gl.h>
+#elif HAVE_OPENGL_GL_H
+#include <OpenGL/gl.h>
+#endif
 
 #if 0
 class movement;

@@ -34,11 +34,21 @@
 
 #include <mat4.h>
 #include <png.h>
+#if HAVE_GL_GL_H
 #include <GL/gl.h>
-#if !defined(__APPLE__) && HAVE_GL_GLEXT_H
-#include <GL/glext.h>
+#elif HAVE_OPENGL_GL_H
+#include <OpenGL/gl.h>
 #endif
+#if HAVE_GL_GLEXT_H
+#include <GL/glext.h>
+#elif HAVE_OPENGL_GLEXT_H
+#include <OpenGL/glext.h>
+#endif
+#if HAVE_GL_GLU_H
 #include <GL/glu.h>
+#elif HAVE_OpenGL_GLU_H
+#include <OpenGL/glu.h>
+#endif
 #if HAVE_UNISTD_H
 #include <unistd.h>
 #endif
