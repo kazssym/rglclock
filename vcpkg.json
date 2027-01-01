@@ -15,6 +15,7 @@
       ]
     },
     "gettext-libintl",
+    "glu",
     {
       "name": "gtk3",
       "platform": "!linux"
