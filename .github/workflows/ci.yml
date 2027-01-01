@@ -146,7 +146,7 @@ jobs:
       - name: Install build dependencies on Windows
         if: runner.os == 'Windows'
         run: |
-          choco install \
+          choco install -y \
             meson
 
       - name: Prepare dependencies with Vcpkg
