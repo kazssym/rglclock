@@ -8,9 +8,9 @@ project('rglclock', 'c', 'cpp',
 
 cc = meson.get_compiler('c')
 
-gtk3_dep = dependency('gtk+-3.0', required: true)
-gl_dep = dependency('opengl', required: true)
-glu_dep = dependency('glu')
+gtk3_dep = dependency('gtk+-3.0')
+gl_dep = dependency('opengl')
+glu_dep = dependency('glu', required: false)
 libxml = dependency('libxml-2.0')
 libpng = dependency('libpng')
 
