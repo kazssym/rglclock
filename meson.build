@@ -27,6 +27,10 @@ config.set_quoted('PACKAGE_TARNAME', meson.project_name())
 
 config.set10('ENABLE_NLS', enable_nls)
 
+config.set10('HAVE_GLCREATESHADER', cc.has_function('glCreateShader',
+    prefix: '#ifdef _WIN32\n#include <Windows.h>\n#endif\n#define GL_GLEXT_PROTOTYPES\n#include <GL/gl.h>\n#include <GL/glext.h>',
+    dependencies: [gl_dep]))
+
 config.set10('HAVE_UNISTD_H', cc.check_header('unistd.h'))
 config.set10('HAVE_SYS_TIME_H', cc.check_header('sys/time.h'))
 config.set10('HAVE_GL_GL_H', cc.check_header('GL/gl.h', 
