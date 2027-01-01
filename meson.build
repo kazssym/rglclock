@@ -4,7 +4,7 @@ project('rglclock', 'c', 'cpp',
     version: '4.0',
     meson_version: '>=0.60.0',
     license: 'GPL-3.0-or-later',
-    default_options: ['c_std=gnu17,c17', 'cpp_std=c++17'])
+    default_options: ['c_std=gnu17,c17', 'cpp_std=gnu++20,c++20'])
 
 cc = meson.get_compiler('c')
 
