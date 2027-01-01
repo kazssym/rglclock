@@ -94,18 +94,21 @@ jobs:
             cc: gcc
             cxx: g++
             mono: mono
+            bootstrap: ./vcpkg/bootstrap-vcpkg.sh
             triplet: x64-linux
           - name: macOS
             os: macos-latest
             cc: clang
             cxx: clang++
             mono: mono
+            bootstrap: ./vcpkg/bootstrap-vcpkg.sh
             triplet: arm64-osx
           - name: Windows
             os: windows-latest
             cc: cl
             cxx: cl
             mono: ""
+            bootstrap: ./vcpkg/bootstrap-vcpkg.bat
             triplet: x64-windows
 
     steps:
@@ -116,7 +119,7 @@ jobs:
 
       - name: Bootstrap Vcpkg
         run: |
-          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          ${{ matrix.bootstrap }} -disableMetrics
 
       - name: Download source distribution
         uses: actions/download-artifact@v7
@@ -153,13 +156,14 @@ jobs:
           ./vcpkg/vcpkg install --triplet "${{ matrix.triplet }}"
           echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/lib/pkgconfig:$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/share/pkgconfig" >> "$GITHUB_ENV"
           echo "$GITHUB_WORKSPACE/vcpkg_installed/${{ matrix.triplet }}/tools/gettext/bin" >> "$GITHUB_PATH"
+        shell: bash
 
       - name: Unpack source distribution
         run: |
           mkdir source
-          tar -xzf dist/rglclock-4.0.tar.gz \
-            --strip-components=1 \
-            --directory=source
+          tar -xz -f dist/rglclock-4.0.tar.gz -C source \
+            --strip-components=1
+        shell: bash
 
       - name: Configure
         working-directory: source
