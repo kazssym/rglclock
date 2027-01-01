@@ -94,6 +94,7 @@ jobs:
             cc: gcc
             cxx: g++
             mono: mono
+            bootstrap: ./vcpkg/bootstrap-vcpkg.sh
             vcpkg: ./vcpkg/vcpkg
             triplet: x64-linux
           - name: macOS
@@ -101,6 +102,7 @@ jobs:
             cc: clang
             cxx: clang++
             mono: mono
+            bootstrap: ./vcpkg/bootstrap-vcpkg.sh
             vcpkg: ./vcpkg/vcpkg
             triplet: arm64-osx
           - name: Windows
@@ -108,6 +110,7 @@ jobs:
             cc: cl
             cxx: cl
             mono: "&"
+            bootstrap: ./vcpkg/bootstrap-vcpkg.bat
             vcpkg: ./vcpkg/vcpkg.exe
             triplet: x64-windows
 
@@ -119,7 +122,7 @@ jobs:
 
       - name: Bootstrap Vcpkg
         run: |
-          ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          ${{ matrix.bootstrap }} -disableMetrics
 
       - name: Download source distribution
         uses: actions/download-artifact@v7
